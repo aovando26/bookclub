@@ -1,5 +1,5 @@
 /**
- * MARGINALIA BOOK CLUB — NETLIFY SERVERLESS RBAC RATINGS API
+ * CHIPMUNKS BOOK CLUB — NETLIFY SERVERLESS RBAC RATINGS API
  * Mirrors `server.mjs` for production deployment on Netlify Functions v2,
  * using HMAC-signed HttpOnly session cookies and Netlify Blobs persistence.
  */

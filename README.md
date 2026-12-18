@@ -1,4 +1,4 @@
-# Marginalia — Contemporary Book Club Website
+# Chipmunks Book Club — Contemporary Book Club Website
 
 An editorial, responsive website for a contemporary reading salon, featuring warm archival typography, authentic book covers, smooth scroll reveals, subtle parallax, an interactive reading-progress schedule, a browsable Previous Reads carousel, a backend-ready Contact Us form, and backend-enforced role-based permissions for book ratings.
 

@@ -1,5 +1,5 @@
 /**
- * MARGINALIA BOOK CLUB — INTERACTIVE APPLICATION
+ * CHIPMUNKS BOOK CLUB — INTERACTIVE APPLICATION
  * Renders content from `window.BOOK_CLUB_DATA`, syncs book ratings from the
  * backend API, enforces Admin-only rating controls (paired with server-side
  * RBAC in `server.mjs`), and wires up scroll reveals, subtle parallax, the

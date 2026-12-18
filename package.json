@@ -1,8 +1,8 @@
 {
-  "name": "marginalia-book-club",
+  "name": "chipmunks-book-club",
   "version": "1.0.0",
   "private": true,
-  "description": "Marginalia — Contemporary Book Club & Reading Salon",
+  "description": "Chipmunks Book Club — Contemporary Book Club & Reading Salon",
   "scripts": {
     "start": "node server.mjs"
   },

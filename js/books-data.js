@@ -1,5 +1,5 @@
 /**
- * MARGINALIA BOOK CLUB — CONTENT & CATALOG DATA
+ * CHIPMUNKS BOOK CLUB — CONTENT & CATALOG DATA
  * ---------------------------------------------------------------------------
  * Update this single file whenever the club chooses a new book, updates the
  * reading schedule, adds books to Previous Reads, or connects a backend
@@ -11,7 +11,7 @@
 
 window.BOOK_CLUB_DATA = {
   club: {
-    name: "Marginalia",
+    name: "Chipmunks Book Club",
     tagline: "A Contemporary Reading Salon",
     heroHeadline: "Slow reading, shared aloud.",
     heroDescription:
@@ -19,10 +19,10 @@ window.BOOK_CLUB_DATA = {
     foundedYear: 2025,
     editionsRead: 14,
     city: "Brooklyn & Online",
-    email: "hello@marginaliaclub.org",
+    email: "hello@chipmunksbookclub.org",
     socials: [
-      { label: "Instagram", href: "#instagram", handle: "@marginaliaclub" },
-      { label: "Goodreads", href: "#goodreads", handle: "Marginalia Salon" },
+      { label: "Instagram", href: "#instagram", handle: "@chipmunksbookclub" },
+      { label: "Goodreads", href: "#goodreads", handle: "Chipmunks Book Club" },
       { label: "Substack", href: "#substack", handle: "Monthly Notes" },
     ],
   },
