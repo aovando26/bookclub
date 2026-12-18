@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Marginalia — A contemporary book club dedicated to slow reading, thoughtful selections, and warm monthly conversation."
+    />
+    <title>Marginalia — Contemporary Book Club &amp; Reading Salon</title>
+
+    <!-- Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Marginalia Book Club Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M6.5 4.5H21.5V23.5L14 18.8L6.5 23.5V4.5Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path d="M10.5 9.5H17.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M10.5 13H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Marginalia</span>
+            <span class="brand__sub">Reading Salon</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#current-read" class="nav-link">Current Read</a></li>
+            <li><a href="#reading-schedule" class="nav-link">Schedule</a></li>
+            <li><a href="#previous-reads" class="nav-link">Previous Reads</a></li>
+            <li><a href="#about" class="nav-link">The Salon</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <nav aria-label="Mobile Navigation" class="container mobile-nav__inner">
+          <a href="#current-read" class="mobile-nav__link">Current Read</a>
+          <a href="#reading-schedule" class="mobile-nav__link">Reading Schedule</a>
+          <a href="#previous-reads" class="mobile-nav__link">Previous Reads</a>
+          <a href="#about" class="mobile-nav__link">The Salon</a>
+          <a href="#contact" class="mobile-nav__link">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="top" aria-labelledby="heroHeading">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__title reveal" id="heroHeading">
+              Slow reading,<br /><em>shared aloud.</em>
+            </h1>
+            <p class="hero__description reveal" id="heroDescription">
+              An independent monthly book club devoted to literary fiction, speculative worlds, and
+              unhurried conversation.
+            </p>
+
+            <dl class="hero__meta reveal" aria-label="Book Club Snapshot">
+              <div class="hero__meta-item">
+                <dt>Next Gathering</dt>
+                <dd id="heroNextDate">TBD</dd>
+              </div>
+              <div class="hero__meta-item">
+                <dt>Editions Read</dt>
+                <dd id="heroEditionsCount">14 Volumes</dd>
+              </div>
+              <div class="hero__meta-item">
+                <dt>Format</dt>
+                <dd id="heroFormat">Brooklyn &amp; Online</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Layered Editorial Book Stage -->
+          <div class="hero__stage reveal reveal--delay-2" aria-label="Featured current selection showcase">
+            <div class="stage-backdrop" data-parallax="0.06" aria-hidden="true"></div>
+
+            <!-- Subtle Companion Books Layered Behind -->
+            <div class="stage-companion stage-companion--left" data-parallax="-0.08" aria-hidden="true">
+              <img src="assets/covers/children-of-time.jpg" alt="" loading="eager" />
+            </div>
+            <div class="stage-companion stage-companion--right" data-parallax="0.1" aria-hidden="true">
+              <img src="assets/covers/piranesi.jpg" alt="" loading="eager" />
+            </div>
+
+            <!-- Featured Current Book -->
+            <a href="#current-read" class="stage-book" id="heroBookLink" aria-label="View Current Read details">
+              <figure class="book-object book-object--hero">
+                <div class="book-object__cover">
+                  <img
+                    id="heroBookCover"
+                    src="assets/covers/electric-shamans.jpg"
+                    alt="Book cover of Electric Shamans at the Festival of the Sun by Mónica Ojeda"
+                    loading="eager"
+                  />
+                  <span class="book-object__spine" aria-hidden="true"></span>
+                  <span class="book-object__sheen" aria-hidden="true"></span>
+                </div>
+                <span class="book-object__pages" aria-hidden="true"></span>
+              </figure>
+            </a>
+
+            <!-- Editorial Floating Margin Note -->
+            <aside class="margin-note" data-parallax="-0.05" aria-label="Current book highlight">
+              <span class="margin-note__tag">Now Reading</span>
+              <strong class="margin-note__title" id="heroNoteTitle"
+                >Electric Shamans at the Festival of the Sun</strong
+              >
+              <span class="margin-note__author" id="heroNoteAuthor">Mónica Ojeda</span>
+              <span class="margin-note__divider" aria-hidden="true"></span>
+              <span class="margin-note__date" id="heroNoteDate">Next Gathering · TBD</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current Read Feature Spread -->
+      <section class="section section--tinted current-read" id="current-read" aria-labelledby="currentReadHeading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="eyebrow" id="currentReadEyebrow">Current Selection</p>
+              <h2 class="section-title" id="currentReadHeading">This Month on the Table</h2>
+            </div>
+            <p class="section-header__aside" id="currentReadMonth">Current Club Selection</p>
+          </div>
+
+          <div class="current-read__layout">
+            <!-- Left Column: Prominent Book Display + Specs -->
+            <div class="current-read__media reveal">
+              <div class="book-pedestal">
+                <figure class="book-object book-object--featured" tabindex="0">
+                  <div class="book-object__cover">
+                    <img
+                      id="currentBookCover"
+                      src="assets/covers/electric-shamans.jpg"
+                      alt="Book cover of Electric Shamans at the Festival of the Sun by Mónica Ojeda"
+                      loading="lazy"
+                    />
+                    <span class="book-object__spine" aria-hidden="true"></span>
+                    <span class="book-object__sheen" aria-hidden="true"></span>
+                  </div>
+                  <span class="book-object__pages" aria-hidden="true"></span>
+                </figure>
+              </div>
+
+              <dl class="book-specs" id="currentBookSpecs" aria-label="Edition details">
+                <!-- Populated by JS -->
+              </dl>
+
+              <!-- Admin-Only Rating Editor for Current Read (hidden for non-admins) -->
+              <div class="admin-rating-panel" id="currentReadAdminRating" hidden>
+                <!-- Populated only when backend confirms Admin role -->
+              </div>
+            </div>
+
+            <!-- Right Column: Editorial Description & Gathering Card -->
+            <div class="current-read__details">
+              <div class="reveal">
+                <h3 class="book-headline" id="currentBookTitle">
+                  Electric Shamans at the Festival of the Sun
+                </h3>
+                <p class="book-byline">by <span id="currentBookAuthor">Mónica Ojeda</span></p>
+              </div>
+
+              <blockquote class="pull-quote reveal" id="currentBookEpigraph">
+                “Up in the mountain air, music stops being something you hear and becomes weather
+                inside the body.”
+              </blockquote>
+
+              <div class="editorial-copy reveal">
+                <p id="currentBookSummary"></p>
+                <div class="curator-note">
+                  <span class="curator-note__label">Why we chose it</span>
+                  <p id="currentBookCuratorNote"></p>
+                </div>
+              </div>
+
+              <!-- Upcoming Discussion Card -->
+              <div class="gathering-card reveal" aria-labelledby="gatheringHeading">
+                <div class="gathering-card__header">
+                  <div>
+                    <p class="eyebrow eyebrow--compact">Upcoming Discussion</p>
+                    <h4 class="gathering-card__title" id="gatheringHeading">Upcoming Reading Salon</h4>
+                  </div>
+                  <span class="host-tag" id="gatheringHost">Hosted by Hannah &amp; Dev</span>
+                </div>
+
+                <dl class="gathering-card__meta">
+                  <div>
+                    <dt>Next Gathering</dt>
+                    <dd id="gatheringDate">TBD</dd>
+                  </div>
+                  <div>
+                    <dt>Time</dt>
+                    <dd id="gatheringTime">TBD</dd>
+                  </div>
+                  <div>
+                    <dt>Format</dt>
+                    <dd id="gatheringLocation">Brooklyn &amp; Online</dd>
+                  </div>
+                </dl>
+
+                <div class="gathering-card__footer">
+                  <p class="gathering-card__note" id="gatheringNote"></p>
+                  <a href="#contact" class="inline-text-link">Questions? Write to us →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reading Schedule Sub-band -->
+          <div class="schedule-block reveal" id="reading-schedule" aria-labelledby="scheduleHeading">
+            <div class="schedule-block__head">
+              <div>
+                <p class="eyebrow eyebrow--compact">Guided Reading Pace</p>
+                <h3 class="schedule-block__title" id="scheduleHeading">Four-Week Reading Schedule</h3>
+              </div>
+              <div class="progress-summary" aria-live="polite">
+                <span class="progress-summary__label" id="readingProgressText">0 of 4 checkpoints completed</span>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-track__fill" id="readingProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <ol class="schedule-grid" id="scheduleGrid">
+              <!-- Populated by JS -->
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Previous Reads Interactive Carousel -->
+      <section class="section previous-reads" id="previous-reads" aria-labelledby="previousReadsHeading">
+        <div class="container">
+          <div class="carousel-header reveal">
+            <div>
+              <p class="eyebrow">The Archive · Past Editions</p>
+              <h2 class="section-title" id="previousReadsHeading">Previous Reads</h2>
+              <p class="section-subtitle">
+                Volumes we have read together across recent seasons. Browse the shelf or select any
+                cover to open our reading notes and discussion questions.
+              </p>
+            </div>
+
+            <div class="carousel-controls" aria-label="Previous reads carousel controls">
+              <span class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 06</span>
+              <div class="carousel-arrows">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="carouselPrev"
+                  aria-label="Previous books"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M12.5 5L7.5 10L12.5 15"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  id="carouselNext"
+                  aria-label="Next books"
+                >
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M7.5 5L12.5 10L7.5 15"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="carousel-viewport reveal"
+            id="carouselViewport"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Previously read books"
+            tabindex="0"
+          >
+            <div class="carousel-track" id="carouselTrack">
+              <!-- Book cards populated by JS -->
+            </div>
+          </div>
+
+          <div class="carousel-footer reveal">
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Choose a book slide">
+              <!-- Dots populated by JS -->
+            </div>
+            <p class="carousel-hint">Drag, use arrows, or click any cover for club notes</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Club Ethos Section -->
+      <section class="section section--tinted ethos" id="about" aria-labelledby="ethosHeading">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="eyebrow">How We Gather</p>
+              <h2 class="section-title" id="ethosHeading">A Room for Curious Readers</h2>
+            </div>
+            <p class="section-header__aside">Monthly literary salon · Brooklyn &amp; online</p>
+          </div>
+
+          <div class="ethos-grid" id="ethosGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicated Contact Us Section -->
+      <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-intro reveal">
+              <p class="eyebrow" id="contactEyebrow">Get in Touch</p>
+              <h2 class="section-title" id="contactHeading">Contact Us</h2>
+              <p class="contact-intro__text" id="contactIntro">
+                Have a book you’d love the club to consider, a question about our upcoming
+                discussion, or a note for the organizers? Write to us below and we’ll reply as soon
+                as we can.
+              </p>
+
+              <dl class="contact-details" aria-label="Direct contact information">
+                <div class="contact-detail">
+                  <dt>Direct Email</dt>
+                  <dd>
+                    <a href="mailto:hello@marginaliaclub.org" id="contactEmailLink"
+                      >hello@marginaliaclub.org</a
+                    >
+                  </dd>
+                </div>
+                <div class="contact-detail">
+                  <dt>Format</dt>
+                  <dd id="contactLocation">Brooklyn &amp; Online</dd>
+                </div>
+                <div class="contact-detail">
+                  <dt>Next Gathering</dt>
+                  <dd id="contactCadence">Next gathering date TBD</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!--
+              Contact Form structured for future backend or email-service integration.
+              To connect a backend, set `contact.endpoint` in `js/books-data.js`
+              or supply an `action` URL directly on the form element below.
+            -->
+            <div class="contact-card reveal reveal--delay-1">
+              <form
+                class="contact-form"
+                id="contactForm"
+                action=""
+                method="POST"
+                data-endpoint=""
+                novalidate
+              >
+                <div class="contact-form__row">
+                  <div class="field">
+                    <label for="contactName">Name <span class="field__req" aria-hidden="true">*</span></label>
+                    <input
+                      type="text"
+                      id="contactName"
+                      name="name"
+                      placeholder="Your full name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="contactEmail"
+                      >Email Address <span class="field__req" aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="email"
+                      id="contactEmail"
+                      name="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="contactSubject"
+                    >Subject <span class="field__optional">(optional)</span></label
+                  >
+                  <input
+                    type="text"
+                    id="contactSubject"
+                    name="subject"
+                    placeholder="Book suggestion, meeting inquiry, or general note"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="contactMessage"
+                    >Message <span class="field__req" aria-hidden="true">*</span></label
+                  >
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your message here..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="contact-form__actions">
+                  <button type="submit" class="btn btn--primary" id="contactSubmitBtn">
+                    Send Message
+                  </button>
+                  <span class="contact-form__hint">Fields marked with * are required.</span>
+                </div>
+
+                <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand brand--light">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M6.5 4.5H21.5V23.5L14 18.8L6.5 23.5V4.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M10.5 9.5H17.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M10.5 13H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name">Marginalia</span>
+                <span class="brand__sub">Reading Salon</span>
+              </span>
+            </a>
+            <p class="footer-colophon">
+              An independent reading club celebrating contemporary literary fiction, speculative
+              worlds, and lingering conversation. Meeting in Brooklyn and online.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigate</h3>
+            <ul class="footer-links">
+              <li><a href="#current-read">Current Read</a></li>
+              <li><a href="#reading-schedule">Reading Schedule</a></li>
+              <li><a href="#previous-reads">Previous Reads</a></li>
+              <li><a href="#about">How We Gather</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Connect</h3>
+            <ul class="footer-links" id="footerSocialLinks">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Inquiries</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="mailto:hello@marginaliaclub.org" id="footerEmail">hello@marginaliaclub.org</a>
+              </li>
+              <li><span>Brooklyn &amp; Online</span></li>
+              <li><a href="#contact">Write via Contact Form →</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="footerYear">2026</span> Marginalia Reading Salon. All rights reserved.</p>
+          <div class="footer-bottom__actions">
+            <button type="button" class="footer-admin-trigger" id="adminAuthBtn">
+              Admin Sign In
+            </button>
+            <a href="#top" class="back-to-top">
+              Back to top
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Book Notes Detail Modal -->
+    <div
+      class="modal"
+      id="bookModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bookModalTitle"
+      hidden
+    >
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel modal__panel--book" role="document">
+        <button type="button" class="modal__close" data-close-modal aria-label="Close reading notes">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="book-modal__grid">
+          <div class="book-modal__cover-wrap">
+            <figure class="book-object book-object--modal">
+              <div class="book-object__cover">
+                <img id="bookModalCover" src="" alt="" />
+                <span class="book-object__spine" aria-hidden="true"></span>
+                <span class="book-object__sheen" aria-hidden="true"></span>
+              </div>
+              <span class="book-object__pages" aria-hidden="true"></span>
+            </figure>
+            <div class="book-modal__badges">
+              <span id="bookModalIssue"></span>
+              <span id="bookModalGenre"></span>
+              <span id="bookModalRating"></span>
+            </div>
+          </div>
+
+          <div class="book-modal__content">
+            <p class="eyebrow eyebrow--compact" id="bookModalMonth"></p>
+            <h3 class="book-modal__title" id="bookModalTitle"></h3>
+            <p class="book-modal__author" id="bookModalAuthor"></p>
+
+            <blockquote class="pull-quote pull-quote--compact" id="bookModalQuote"></blockquote>
+
+            <p class="book-modal__desc" id="bookModalDesc"></p>
+
+            <div class="book-modal__section">
+              <h4>Club Takeaway</h4>
+              <p id="bookModalTakeaway"></p>
+            </div>
+
+            <div class="book-modal__section">
+              <h4>Discussion Questions</h4>
+              <ul class="prompt-list" id="bookModalPrompts"></ul>
+            </div>
+
+            <!-- Admin-Only Rating Controls (rendered strictly for Admin sessions) -->
+            <div class="book-modal__section admin-rating-section" id="modalAdminRating" hidden>
+              <!-- Populated only when backend confirms Admin role -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Access Modal (Role-Based Rating Permissions) -->
+    <div
+      class="modal"
+      id="adminAuthModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adminAuthTitle"
+      hidden
+    >
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel modal__panel--auth" role="document">
+        <button type="button" class="modal__close" data-close-modal aria-label="Close admin sign in">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <p class="eyebrow eyebrow--compact">Role-Based Access</p>
+        <h3 class="admin-modal__title" id="adminAuthTitle">Administrator Sign In</h3>
+        <p class="admin-modal__subtitle" id="adminAuthSubtitle">
+          Sign in with an administrator account to submit or update club book ratings. Regular
+          visitors have read-only access.
+        </p>
+
+        <form class="admin-auth-form" id="adminAuthForm" novalidate>
+          <div class="field">
+            <label for="adminUsername">Username</label>
+            <input
+              type="text"
+              id="adminUsername"
+              name="username"
+              autocomplete="username"
+              placeholder="admin"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input
+              type="password"
+              id="adminPassword"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" id="adminLoginSubmit">
+            Sign In
+          </button>
+          <p class="form-feedback" id="adminAuthFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/books-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

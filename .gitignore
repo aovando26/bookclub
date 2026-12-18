@@ -1,0 +1,13 @@
+# Dependencies & Netlify local state
+node_modules/
+.netlify/
+
+# Environment variables
+.env
+.env.*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
